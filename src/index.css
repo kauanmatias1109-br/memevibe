@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Light mode default styles */
+html:not(.dark) {
+  @apply bg-white;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Ensure text colors adapt to light/dark mode */
+html:not(.dark) body {
+  @apply bg-[#020617] text-gray-100;
+}
+
+html.dark body {
+  @apply bg-[#020617] text-gray-100;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Custom gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #EC4899 0%, #FACC15 100%);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Cursor styles for buttons and interactive elements */
+button,
+[role="button"],
+.btn,
+a[role="button"] {
+  cursor: default;
+}
+
+/* Show hand pointer on hover to indicate clickability */
+button:hover,
+[role="button"]:hover,
+.btn:hover,
+a[role="button"]:hover {
+  cursor: pointer;
+}
+
+/* Show pressed/active cursor when clicking/holding */
+button:active,
+[role="button"]:active,
+.btn:active,
+a[role="button"]:active {
+  cursor: grabbing;
+}
+
+/* Ensure links that look like buttons also get pointer on hover */
+a.button-like:hover {
+  cursor: pointer;
+}
+
+/* Light-mode forced overrides: convert black/dark #020617 -> white, and white text -> #020617 */
+html:not(.dark) {
+  --swap-bg: #FFFFFF;
+  --swap-text: #020617;
+}
+
+/* Override inline styles that use the exact hex #020617 */
+html:not(.dark) [style*="#020617"] {
+  background-color: var(--swap-bg) !important;
+  border-color: var(--swap-bg) !important;
+}
+
+/* Override elements that have inline white text */
+html:not(.dark) [style*="color:#ffffff"],
+html:not(.dark) [style*="color: #ffffff"],
+html:not(.dark) [style*="color:#fff"],
+html:not(.dark) [style*="color: #fff"] {
+  color: var(--swap-text) !important;
+}
+
+/* Override common utility classes that reference the dark color */
+html:not(.dark) [class*="020617"] {
+  background-color: var(--swap-bg) !important;
+  color: var(--swap-text) !important;
+}
+
+/* Ensure text utility classes that set white text are inverted in light mode */
+html:not(.dark) .text-white,
+html:not(.dark) .text-gray-100 {
+  color: var(--swap-text) !important;
+}
+
+/* Specific: dark backgrounds applied via bg-[] class patterns */
+html:not(.dark) [class*="bg-\[\#020617\]"] {
+  background-color: var(--swap-bg) !important;
+}
+
+/* Keep links and other interactive elements readable */
+html:not(.dark) a,
+html:not(.dark) button,
+html:not(.dark) input,
+html:not(.dark) textarea {
+  color: var(--swap-text) !important;
+}
+
+/* Target common Tailwind text classes that imply white/near-white text */
+html:not(.dark) [class*="text-white"],
+html:not(.dark) [class*="dark:text-white"],
+html:not(.dark) [class*="text-gray-100"],
+html:not(.dark) [class*="text-gray-50"] {
+  color: var(--swap-text) !important;
+}
