@@ -3,6 +3,16 @@ import { createClient } from '@supabase/supabase-js';
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://demo.supabase.co';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'demo-key';
 
+if (!import.meta.env.VITE_SUPABASE_URL || !import.meta.env.VITE_SUPABASE_ANON_KEY) {
+  // Warn loudly in development when falling back to the demo project
+  // so it's obvious why network calls go to `demo.supabase.co`.
+  // This helps diagnose missing `.env` or needing a dev server restart.
+  // eslint-disable-next-line no-console
+  console.warn('[supabase] Using demo fallback URL or anon key —\n' +
+    'Ensure `.env` contains `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`,\n' +
+    'and restart the Vite dev server so `import.meta.env` is populated.');
+}
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Database Types
